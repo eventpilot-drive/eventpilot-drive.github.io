@@ -96,16 +96,17 @@ export interface AblationRow {
 }
 
 export const ABLATION_ROWS: AblationRow[] = [
-  { group: 'Base', variant: 'EventPilot (Half schedule)', clean: 67.4, realAdv: 65.8, degraded: 62.4, note: 'Default dual-scale fusion + 30% frame degradation' },
-  { group: 'Fusion', variant: 'w/ Q-Former (32 tokens)', clean: 66.8, realAdv: 60.9, degraded: 58.4, note: 'Drops 4.9 / 4.0 pts under adverse & degraded frames' },
-  { group: 'Fusion', variant: 'w/o local injection', clean: 62.4, realAdv: 63.1, degraded: 57.8, note: 'Loses spatial binding of motion to visual tokens' },
-  { group: 'Fusion', variant: 'w/o global tokens', clean: 65.6, realAdv: 64.8, degraded: 61.5, note: 'Weaker scene-wide ego motion context' },
-  { group: 'Fusion', variant: 'w/o centering & gate', clean: 51.9, realAdv: 49.0, degraded: 50.3, note: 'Unscaled residuals corrupt pretrained visual features (-12+ pts)' },
-  { group: 'Training', variant: 'w/o frame degradation', clean: 70.2, realAdv: 65.0, degraded: 60.5, note: 'Events alone already lift Real Adverse to 65.0%' },
-  { group: 'Training', variant: 'w/o RVT pretraining', clean: 62.4, realAdv: 60.2, degraded: 56.2, note: 'Loses 5.0 to 6.2 pts without 1 Mpx event priors' },
-  { group: 'Training', variant: 'w/o balanced sampling', clean: 62.2, realAdv: 62.5, degraded: 57.6, note: 'Frequent static types overwhelm metric dynamic tasks' },
-  { group: 'RGB only', variant: 'Ours (RGB) w/ degradation', clean: 66.1, realAdv: 60.6, degraded: 60.0, note: 'Augmentation helps synthetic but barely lifts real night/glare (+0.7)' },
-  { group: 'RGB only', variant: 'Ours (RGB) w/o degradation', clean: 61.1, realAdv: 59.9, degraded: 53.3, note: 'Severe drop under degraded frames without events' },
+  { group: 'Base', variant: 'Ours', clean: 67.4, realAdv: 65.8, degraded: 62.4, note: '' },
+  { group: 'Fusion', variant: 'w/o local injection', clean: 62.4, realAdv: 63.1, degraded: 57.8, note: '' },
+  { group: 'Fusion', variant: 'w/ Q-Former', clean: 66.8, realAdv: 60.9, degraded: 58.4, note: '' },
+  { group: 'Fusion', variant: 'w/o global tokens', clean: 65.6, realAdv: 64.8, degraded: 61.5, note: '' },
+  { group: 'Fusion', variant: 'w/o centering & gate', clean: 51.9, realAdv: 49.0, degraded: 50.3, note: '' },
+  { group: 'Fusion', variant: 'w/ learned gate', clean: 64.3, realAdv: 66.7, degraded: 62.3, note: '' },
+  { group: 'Training', variant: 'w/o frame degradation', clean: 70.2, realAdv: 65.0, degraded: 60.5, note: '' },
+  { group: 'Training', variant: 'w/o RVT pretraining', clean: 62.4, realAdv: 60.2, degraded: 56.2, note: '' },
+  { group: 'Training', variant: 'w/o balanced data', clean: 62.2, realAdv: 62.5, degraded: 57.6, note: '' },
+  { group: 'RGB only', variant: 'RGB only (w/ frame degradation)', clean: 66.1, realAdv: 60.6, degraded: 60.0, note: '' },
+  { group: 'RGB only', variant: 'RGB only (w/o frame degradation)', clean: 61.1, realAdv: 59.9, degraded: 53.3, note: '' },
 ];
 
 export const LATENCY_DATA = {

@@ -10,12 +10,10 @@ const MAX_QA = Math.max(...DATASETS.map((d) => d.totalQA));
 export default function BenchmarkExplorer() {
   const [selectedFamily, setSelectedFamily] = useState(QUESTION_FAMILIES[0].id);
   const family = QUESTION_FAMILIES.find((f) => f.id === selectedFamily) ?? QUESTION_FAMILIES[0];
-  const famDemoId = BUNDLE.familyDemoIds?.[family.id];
-  const famDemo = famDemoId ? BUNDLE.cases[famDemoId] : undefined;
 
   return (
     <div>
-      {/* 1. Fixed full-width Data Construction Pipeline figure (large & legible) */}
+      {/* 1. Fixed full-width Data Construction Pipeline figure */}
       <div className="figure-frame" style={{ marginBottom: '28px' }}>
         <img
           src="/media/figures/data_pipeline.png"
@@ -29,7 +27,7 @@ export default function BenchmarkExplorer() {
         </p>
       </div>
 
-      {/* 2. Fixed full-width Eight Driving Datasets card (compact 2-column grid) */}
+      {/* 2. Fixed full-width Eight Driving Datasets card */}
       <div className="panel-card" style={{ marginBottom: '48px' }}>
         <div
           style={{
@@ -84,7 +82,7 @@ export default function BenchmarkExplorer() {
         </div>
       </div>
 
-      {/* 3. Interactive 6 Question Families selector (placed below fixed cards with consistent height) */}
+      {/* 3. Interactive 6 Question Families: EVERY task type has its own visual example */}
       <div style={{ marginBottom: '48px' }}>
         <h3 style={{ fontSize: '21px', marginBottom: '14px' }}>
           Six Driving-Loop Question Families (21 Task Types)
@@ -104,7 +102,7 @@ export default function BenchmarkExplorer() {
           ))}
         </div>
 
-        <div className="family-card family-card-fixed">
+        <div className="family-card" style={{ marginBottom: 0 }}>
           <div className="family-card-head">
             <div>
               <h3>
@@ -117,48 +115,69 @@ export default function BenchmarkExplorer() {
             </div>
           </div>
 
-          {famDemo && (
-            <div className="family-visual-box">
-              <div className="family-visual-head">
-                <span className="family-visual-tag">
-                  Representative Example · {famDemo.conditionLabel}
-                </span>
-                <span className="family-visual-ans">
-                  {famDemo.metric === 'trajectory' && famDemo.planning_l2 ? (
-                    <>
-                      EventPilot L2 <strong>{famDemo.planning_l2.ours?.toFixed(2)} m</strong> vs. RGB{' '}
-                      {famDemo.planning_l2.ours_rgb?.toFixed(2)} m
-                    </>
-                  ) : (
-                    <>
-                      GT: <strong>{famDemo.gt_text}</strong> · EventPilot:{' '}
-                      <strong>{famDemo.ours_text} ✓</strong>
-                    </>
-                  )}
-                </span>
-              </div>
-              <DemoVideoPair demo={famDemo} playbackRate={1.0} showBaselines={true} compact />
-              <p className="family-visual-q">“{famDemo.question}”</p>
-            </div>
-          )}
+          <div className="qtype-visual-grid">
+            {family.types.map((qt) => {
+              const demo = qt.demoId ? BUNDLE.cases[qt.demoId] : undefined;
+              return (
+                <div className="qtype-visual-card" key={qt.name}>
+                  <div className="qtype-top">
+                    <strong>{qt.name}</strong>
+                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                      {(demo?.conditionLabel || qt.staticCondition) && (
+                        <span className="qtype-cond-badge">
+                          {demo?.conditionLabel || qt.staticCondition}
+                        </span>
+                      )}
+                      <span className="qtype-badge">{qt.answerType}</span>
+                    </div>
+                  </div>
 
-          <div className="qtype-grid">
-            {family.types.map((qt) => (
-              <div className="qtype-item" key={qt.name}>
-                <div className="qtype-top">
-                  <strong>{qt.name}</strong>
-                  <span className="qtype-badge">{qt.answerType}</span>
+                  {demo ? (
+                    <div className="qtype-media-wrap">
+                      <DemoVideoPair demo={demo} playbackRate={1.0} showBaselines={true} compact />
+                    </div>
+                  ) : qt.staticImage ? (
+                    <div className="qtype-media-wrap">
+                      <img
+                        src={qt.staticImage}
+                        alt={`${qt.name} RGB and event visualization`}
+                        loading="lazy"
+                        style={{ width: '100%', borderRadius: '10px' }}
+                      />
+                    </div>
+                  ) : null}
+
+                  <p className="qtype-example" style={{ margin: '10px 0 8px' }}>
+                    “{demo ? demo.question : qt.example}”
+                  </p>
+
+                  <div className="qtype-answer-bar">
+                    {demo ? (
+                      demo.metric === 'trajectory' && demo.planning_l2 ? (
+                        <>
+                          <span className="qtype-ans-gt">3 s GT Trajectory</span>
+                          <span className="qtype-ans-ours">
+                            EventPilot L2: {demo.planning_l2.ours?.toFixed(2)} m
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="qtype-ans-gt">GT: {demo.gt_text}</span>
+                          <span className="qtype-ans-ours">EventPilot: {demo.ours_text} ✓</span>
+                        </>
+                      )
+                    ) : qt.staticGt ? (
+                      <span className="qtype-ans-gt">GT: {qt.staticGt}</span>
+                    ) : null}
+                  </div>
                 </div>
-                <p className="qtype-example" style={{ marginBottom: 0 }}>
-                  “{qt.example}”
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* 4. Compact full-fit Comparison Table (zero horizontal scroll on desktop) */}
+      {/* 4. Compact full-fit Comparison Table */}
       <div>
         <h3 style={{ fontSize: '21px', marginBottom: '14px' }}>
           Comparison with Existing Event-Language Benchmarks

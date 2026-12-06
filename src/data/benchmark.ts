@@ -15,6 +15,12 @@ export interface QuestionTypeItem {
   example: string;
   answerType: string;
   sources: string;
+  /** Matched interactive video demo ID from realDemos.json (preferred) */
+  demoId?: string;
+  /** Fallback paired RGB+Event visual figure for types without a clip in the 80-demo pack */
+  staticImage?: string;
+  staticGt?: string;
+  staticCondition?: string;
 }
 
 export interface QuestionFamily {
@@ -151,12 +157,14 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
         example: 'Did target A move left, right, or stay about the same?',
         answerType: 'Choice',
         sources: 'CoSEC, PEOD',
+        demoId: 'A_A1_peod_375cb95b_real_adverse',
       },
       {
         name: 'Scale change',
         example: "Did target A's box get larger, smaller, or stay the same?",
         answerType: 'Choice',
         sources: 'CoSEC, PEOD',
+        demoId: 'A_A2_peod_4e838d74_real_adverse',
       },
     ],
   },
@@ -170,14 +178,64 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     summary: 'Queries metric distance, pairwise separation, heading orientation, ground speed, and short-horizon range change directly from 3D boxes and tracks.',
     accent: '#2563eb',
     types: [
-      { name: 'Object class', example: 'What is target A?', answerType: 'Choice', sources: 'CoSEC' },
-      { name: 'Distance', example: 'How far is target A from our car?', answerType: 'Number (m)', sources: 'CoSEC, DSEC' },
-      { name: 'Closer target', example: 'Which is closer, target A or target B?', answerType: 'Choice', sources: 'DSEC' },
-      { name: 'Pair distance', example: 'How far apart are target A and target B?', answerType: 'Number (m)', sources: 'DSEC' },
-      { name: 'Heading', example: 'Is target A facing the same, opposite, or crossing direction?', answerType: 'Choice', sources: 'DSEC, M3ED, nuScenes, AV2' },
-      { name: 'Ground speed', example: "What was target A's average ground speed?", answerType: 'Number (m/s)', sources: 'M3ED' },
-      { name: 'Future distance change', example: 'How will the distance to target A change in 1 s?', answerType: 'Number (m)', sources: 'M3ED' },
-      { name: 'Motion state', example: 'Is target A moving or stationary?', answerType: 'Choice', sources: 'CoSEC, M3ED' },
+      {
+        name: 'Ground speed',
+        example: "What was target A's average ground speed?",
+        answerType: 'Number (m/s)',
+        sources: 'M3ED',
+        demoId: 'B_B8_m3ed_f528751b_real_adverse',
+      },
+      {
+        name: 'Motion state',
+        example: 'Is target A moving or stationary?',
+        answerType: 'Choice',
+        sources: 'CoSEC, M3ED',
+        demoId: 'B_B13_m3ed_953d4eda_real_adverse',
+      },
+      {
+        name: 'Pair distance',
+        example: 'How far apart are target A and target B?',
+        answerType: 'Number (m)',
+        sources: 'DSEC',
+        demoId: 'B_B4_dsec3dod_ee402a8b_real_adverse',
+      },
+      {
+        name: 'Distance',
+        example: 'How far is target A from our car?',
+        answerType: 'Number (m)',
+        sources: 'CoSEC, DSEC',
+        demoId: 'B_B1_dsec3dod_77595348_degraded',
+      },
+      {
+        name: 'Closer target',
+        example: 'Which is closer, target A or target B?',
+        answerType: 'Choice',
+        sources: 'DSEC',
+        demoId: 'B_B3_dsec3dod_b078a7de_degraded',
+      },
+      {
+        name: 'Heading',
+        example: 'Is target A facing the same, opposite, or crossing direction?',
+        answerType: 'Choice',
+        sources: 'DSEC, M3ED, nuScenes, AV2',
+        demoId: 'B_B6_v2e_nuscenes_e5a3e1ce_degraded',
+      },
+      {
+        name: 'Future distance change',
+        example: 'How will the distance to target A change in 1 s?',
+        answerType: 'Number (m)',
+        sources: 'M3ED',
+        demoId: 'B_B12_m3ed_a80a22ed_degraded',
+      },
+      {
+        name: 'Object class',
+        example: 'At the current time, what is target A?',
+        answerType: 'Choice',
+        sources: 'CoSEC',
+        staticImage: '/media/figures/qtype_class.png',
+        staticGt: 'rider',
+        staticCondition: 'Clean',
+      },
     ],
   },
   {
@@ -190,9 +248,27 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     summary: 'Measures ego acceleration, turning angle, relative closing speed, and physical time-to-collision without supplying external vehicle telemetry.',
     accent: '#0891b2',
     types: [
-      { name: 'Ego motion', example: 'Was our car speeding up/slowing down, or how far did it turn?', answerType: 'Choice / Number (deg)', sources: 'M3ED, nuScenes, AV2' },
-      { name: 'Closing speed', example: 'How fast was target A approaching our car?', answerType: 'Number (m/s)', sources: 'M3ED' },
-      { name: 'Time to collision', example: 'How many seconds until we reach target A (or is TTC < 3 s)?', answerType: 'Number (s) / Choice', sources: 'EvTTC' },
+      {
+        name: 'Ego motion',
+        example: 'Was our car speeding up/slowing down, or how far did it turn?',
+        answerType: 'Choice / Number (deg)',
+        sources: 'M3ED, nuScenes, AV2',
+        demoId: 'C_C1_m3ed_72dc24e8_real_adverse',
+      },
+      {
+        name: 'Closing speed',
+        example: 'How fast was target A approaching our car?',
+        answerType: 'Number (m/s)',
+        sources: 'M3ED',
+        demoId: 'C_C2_m3ed_26e6aa5c_real_adverse',
+      },
+      {
+        name: 'Time to collision',
+        example: 'How many seconds until we reach target A (or is TTC < 3 s)?',
+        answerType: 'Number (s) / Choice',
+        sources: 'EvTTC',
+        demoId: 'C_C3_evttc_93eec934_degraded',
+      },
     ],
   },
   {
@@ -205,11 +281,43 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     summary: 'Captures safety-critical driving interactions including lane cut-ins, path intrusion, 3-second occupancy conflicts, and sudden emergence from occlusion.',
     accent: '#f97316',
     types: [
-      { name: 'Lane entry', example: 'Did target A move from a neighboring lane into ours?', answerType: 'Choice', sources: 'AV2' },
-      { name: 'Path entry', example: 'Did target A enter our driving path ahead?', answerType: 'Choice', sources: 'M3ED' },
-      { name: 'Occupancy conflict', example: 'Will our car and target A overlap within 3 s?', answerType: 'Choice', sources: 'M3ED, AV2' },
-      { name: 'Emergence', example: 'Did target A newly emerge from behind another object?', answerType: 'Choice', sources: 'M3ED, PEOD' },
-      { name: 'Lane assignment', example: 'Which lane is target A in?', answerType: 'Choice', sources: 'AV2' },
+      {
+        name: 'Path entry',
+        example: 'Did target A enter our driving path ahead?',
+        answerType: 'Choice',
+        sources: 'M3ED',
+        demoId: 'D_D2_m3ed_ec5b9b7c_real_adverse',
+      },
+      {
+        name: 'Occupancy conflict',
+        example: 'Will our car and target A overlap within 3 s?',
+        answerType: 'Choice',
+        sources: 'M3ED, AV2',
+        demoId: 'D_D4_m3ed_c2ec1f90_degraded',
+      },
+      {
+        name: 'Lane assignment',
+        example: 'Which lane is target A in?',
+        answerType: 'Choice',
+        sources: 'AV2',
+        demoId: 'D_D7_v2e_av2_82646e22_degraded',
+      },
+      {
+        name: 'Lane entry',
+        example: 'Did target A move from a neighboring lane into ours?',
+        answerType: 'Choice',
+        sources: 'AV2',
+        demoId: 'D_D1_v2e_av2_dac63d46_clean',
+      },
+      {
+        name: 'Emergence',
+        example: 'In the last 0.5 s, did target A emerge from behind another object?',
+        answerType: 'Choice',
+        sources: 'M3ED, PEOD',
+        staticImage: '/media/figures/qtype_emergence.png',
+        staticGt: 'no',
+        staticCondition: 'Clean',
+      },
     ],
   },
   {
@@ -222,8 +330,20 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     summary: 'Evaluates 3-second open-loop trajectory prediction and future speed/turning trends conditioned solely on visual/event streams and a navigation command.',
     accent: '#10b981',
     types: [
-      { name: 'Waypoints', example: 'Predict six future positions of our car over the next 3 s.', answerType: '6 Waypoints (m)', sources: 'M3ED, DDD20, nuScenes, AV2' },
-      { name: 'Future motion', example: 'Predict the speed and turning trend over the next 3 s.', answerType: 'JSON', sources: 'M3ED, nuScenes, AV2' },
+      {
+        name: 'Waypoints',
+        example: 'Predict six future positions of our car over the next 3 s.',
+        answerType: '6 Waypoints (m)',
+        sources: 'M3ED, DDD20, nuScenes, AV2',
+        demoId: 'E_E1_m3ed_e2443db6_real_adverse_left',
+      },
+      {
+        name: 'Future motion',
+        example: 'Predict the speed and turning trend over the next 3 s.',
+        answerType: 'JSON',
+        sources: 'M3ED, nuScenes, AV2',
+        demoId: 'E_E2_v2e_nuscenes_143e295c_degraded',
+      },
     ],
   },
   {
@@ -236,7 +356,20 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     summary: 'Probes whether models can spot and classify vehicles or pedestrians hidden in darkness, glare, or motion blur where RGB frames lose signal.',
     accent: '#e11d48',
     types: [
-      { name: 'Presence & class', example: 'Is there a vehicle or person in region A (and which class)?', answerType: 'Choice', sources: 'DSEC, M3ED, PEOD' },
+      {
+        name: 'Presence & class (Overexposure)',
+        example: 'Is there a vehicle or person in region A?',
+        answerType: 'Choice',
+        sources: 'DSEC, M3ED, PEOD',
+        demoId: 'F_F7_peod_966c4259_real_adverse',
+      },
+      {
+        name: 'Presence & class (Pitch-Black Night)',
+        example: 'Is there a vehicle or person in region A?',
+        answerType: 'Choice',
+        sources: 'DSEC, M3ED, PEOD',
+        demoId: 'F_F7_peod_1eb2c3db_real_adverse',
+      },
     ],
   },
 ];

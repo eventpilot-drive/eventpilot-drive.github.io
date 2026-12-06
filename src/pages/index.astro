@@ -249,39 +249,42 @@ import { ABLATION_ROWS } from '../data/leaderboard';
         <div class="findings-grid reveal">
           <article class="finding-card">
             <div class="finding-num">FINDING 01</div>
-            <h3>Event-only alone beats every external baseline</h3>
+            <h3>Event gains widen as visibility collapses</h3>
             <p>
-              Without reading a single RGB pixel, <strong>EventPilot (Event only)</strong> reaches
-              69.3 / 66.2 / 69.0% across Clean, Real Adverse, and Degraded, outperforming all
-              external general, driving, and event VLMs and surpassing our own RGB-only model under
-              adverse and degraded frames.
+              Compared to an identical RGB-only model, adding events raises accuracy from +1.9% on
+              Clean to +5.7% on Real Adverse and +7.9% on Degraded, and widens monotonically from
+              +2.4% on clear targets to +7.3% on RGB-invisible targets.
             </p>
           </article>
           <article class="finding-card">
             <div class="finding-num">FINDING 02</div>
-            <h3>Event gains widen as visibility collapses</h3>
+            <h3>Events alone surpass RGB under adverse visibility</h3>
             <p>
-              Compared to an identical RGB-only model, event gain climbs from +1.9% on Clean to
-              +7.9% on Degraded (peaking at +13.8% under strong low light and +12.9% under strong
-              overexposure), and from +2.4% on clear targets to +7.3% on invisible targets.
+              Without reading any RGB frames, <strong>EventPilot (Event only)</strong> outperforms
+              our identical RGB-only model on both Real Adverse (66.2% vs. 65.7%) and Degraded
+              (69.0% vs. 61.6%, +7.4%), demonstrating the standalone value of asynchronous event
+              streams when frames break down.
             </p>
           </article>
           <article class="finding-card">
             <div class="finding-num">FINDING 03</div>
-            <h3>Spatial token grounding beats decoupled Q-Former</h3>
+            <h3>Lightweight dual-scale grounding enables single-stage training</h3>
             <p>
-              Replacing gated local injection with a 32-token Q-Former drops Real Adverse by 4.9%
-              and Degraded by 4.0% back to RGB-only levels, while removing centering and gating
-              causes a 12+ point collapse by corrupting pretrained visual features.
+              Combining <strong>gated local event injection</strong> (binding localized motion onto
+              each visual token while preserving pretrained visual semantics) with compact{' '}
+              <strong>global temporal tokens</strong> (capturing scene-wide ego dynamics) adds
+              minimal overhead, delivers strong gains across all conditions, and trains end-to-end
+              in a single stage without separate event-language alignment.
             </p>
           </article>
           <article class="finding-card">
             <div class="finding-num">FINDING 04</div>
-            <h3>Data augmentation cannot replace a physical sensor</h3>
+            <h3>Frame augmentation cannot replace an event sensor</h3>
             <p>
-              Training RGB-only models with synthetic degradation lifts synthetic Degraded accuracy
-              (+6.7%) but barely helps real night and glare (+0.7%). Adding events reaches 65.0%
-              on Real Adverse even without frame degradation augmentation.
+              Training the RGB-only model with synthetic degradation raises synthetic Degraded
+              accuracy (53.3% to 60.0%) but improves Real Adverse by only +0.7% (59.9% to 60.6%).
+              Even with degradation augmentation, the RGB-only model still falls far behind the
+              event-augmented model across real adverse and degraded visibility.
             </p>
           </article>
         </div>
@@ -291,7 +294,7 @@ import { ABLATION_ROWS } from '../data/leaderboard';
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Ablation Variant (Half Schedule)</th>
+                  <th>Ablation Variant (Main Paper Table 4)</th>
                   <th class="num">Clean</th>
                   <th class="num">Real Adv.</th>
                   <th class="num">Degraded</th>
@@ -300,12 +303,7 @@ import { ABLATION_ROWS } from '../data/leaderboard';
               <tbody>
                 {ABLATION_ROWS.map((row) => (
                   <tr class={row.group === 'Base' ? 'is-main-ours' : undefined}>
-                    <td>
-                      {row.variant}
-                      <div style="font-size: 11.5px; color: var(--ink-3); font-weight: 400; white-space: normal;">
-                        {row.note}
-                      </div>
-                    </td>
+                    <td>{row.variant}</td>
                     <td class="num">{row.clean.toFixed(1)}</td>
                     <td class="num">{row.realAdv.toFixed(1)}</td>
                     <td class="num">{row.degraded.toFixed(1)}</td>
