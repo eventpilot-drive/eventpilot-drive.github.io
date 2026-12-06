@@ -35,41 +35,91 @@ export default function PlanningShowcase() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-      {/* Single unified table across all 4 datasets */}
-      <div className="table-scroll">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Dataset</th>
-              <th>Condition</th>
-              <th className="num">Impromptu-VLA</th>
-              <th className="num">FSDrive</th>
-              <th className="num">PWM</th>
-              <th className="num">Ours (RGB)</th>
-              <th className="num">EventPilot</th>
-              <th className="num">vs. RGB</th>
-            </tr>
-          </thead>
-          <tbody>
-            {PLANNING_ROWS.map((r) => {
-              const pct = ((r.ours - r.oursRgb) / r.oursRgb) * 100;
-              return (
-                <tr key={`${r.dataset}-${r.condition}`} className="is-ours">
-                  <td style={{ fontWeight: 700 }}>{r.dataset}</td>
-                  <td>{r.condition}</td>
-                  <td className="num">{r.impromptu.toFixed(2)}</td>
-                  <td className="num">{r.fsdrive.toFixed(2)}</td>
-                  <td className="num">{r.pwm.toFixed(2)}</td>
-                  <td className="num">{r.oursRgb.toFixed(2)}</td>
-                  <td className="num best-val">{r.ours.toFixed(2)}</td>
-                  <td className="num" style={{ color: '#047857', fontWeight: 700 }}>
-                    {pct.toFixed(0)}%
-                  </td>
+      {/* Single transposed table: Methods as rows, Datasets × Conditions as grouped columns */}
+      <div>
+        <div className="table-scroll">
+          <table className="data-table data-table-compact plan-matrix">
+            <thead>
+              <tr>
+                <th rowSpan={2} style={{ verticalAlign: 'bottom' }}>
+                  Method
+                </th>
+                <th colSpan={2} className="plan-ds-head">
+                  nuScenes
+                </th>
+                <th colSpan={2} className="plan-ds-head">
+                  Argoverse 2
+                </th>
+                <th colSpan={3} className="plan-ds-head">
+                  M3ED
+                </th>
+                <th colSpan={3} className="plan-ds-head">
+                  DDD20
+                </th>
+              </tr>
+              <tr>
+                {PLANNING_ROWS.map((r, i) => {
+                  const isGroupStart = i === 0 || PLANNING_ROWS[i - 1].dataset !== r.dataset;
+                  const shortCond =
+                    r.condition === 'Real Adverse' ? 'Adv.' : r.condition === 'Degraded' ? 'Deg.' : 'Clean';
+                  return (
+                    <th
+                      key={`${r.dataset}-${r.condition}`}
+                      className={`num${isGroupStart ? ' plan-group-start' : ''}`}
+                    >
+                      {shortCond}
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody>
+              {(
+                [
+                  { label: 'Impromptu-VLA', field: 'impromptu', isOurs: false },
+                  { label: 'FSDrive', field: 'fsdrive', isOurs: false },
+                  { label: 'PWM', field: 'pwm', isOurs: false },
+                  { label: 'Ours (RGB)', field: 'oursRgb', isOurs: false },
+                  { label: 'EventPilot (Ours)', field: 'ours', isOurs: true },
+                ] as const
+              ).map((m) => (
+                <tr key={m.label} className={m.isOurs ? 'is-main-ours' : undefined}>
+                  <td style={{ whiteSpace: 'nowrap', fontWeight: m.isOurs ? 700 : 500 }}>{m.label}</td>
+                  {PLANNING_ROWS.map((r, i) => {
+                    const isGroupStart = i === 0 || PLANNING_ROWS[i - 1].dataset !== r.dataset;
+                    return (
+                      <td
+                        key={`${m.label}-${r.dataset}-${r.condition}`}
+                        className={`num${m.isOurs ? ' best-val' : ''}${isGroupStart ? ' plan-group-start' : ''}`}
+                      >
+                        {r[m.field].toFixed(2)}
+                      </td>
+                    );
+                  })}
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
+              ))}
+              <tr className="plan-delta-row">
+                <td style={{ whiteSpace: 'nowrap', color: '#047857', fontWeight: 600 }}>vs. RGB</td>
+                {PLANNING_ROWS.map((r, i) => {
+                  const isGroupStart = i === 0 || PLANNING_ROWS[i - 1].dataset !== r.dataset;
+                  const pct = ((r.ours - r.oursRgb) / r.oursRgb) * 100;
+                  return (
+                    <td
+                      key={`delta-${r.dataset}-${r.condition}`}
+                      className={`num${isGroupStart ? ' plan-group-start' : ''}`}
+                      style={{ color: '#047857', fontWeight: 700 }}
+                    >
+                      {pct.toFixed(0)}%
+                    </td>
+                  );
+                })}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style={{ fontSize: '12.5px', color: 'var(--ink-3)', marginTop: '10px', marginBottom: 0 }}>
+          Average L2 trajectory error in meters (↓ lower is better) over 1 to 3 s without ego status. Adv. = Real Adverse, Deg. = Degraded.
+        </p>
       </div>
 
       {/* Latency card */}
@@ -119,7 +169,7 @@ export default function PlanningShowcase() {
         <div className="plan-visual-head">
           <div>
             <h3 style={{ margin: '0 0 4px', fontSize: '20px' }}>
-              3-Second Open-Loop Trajectory Visualizations
+              3-Second Trajectory Visualizations
             </h3>
             <p style={{ margin: 0, fontSize: '14px', color: 'var(--ink-2)' }}>
               Projected 3D waypoints on both RGB and event views alongside top-view BEV rollouts (without ego status).

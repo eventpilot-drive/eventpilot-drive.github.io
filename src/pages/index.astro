@@ -51,7 +51,7 @@ import { ABLATION_ROWS } from '../data/leaderboard';
           <em class="hl-b">single-stage event VLM and planner</em> that grounds event motion directly
           into a pretrained VLM without a separate alignment stage. Evaluated under matched clean,
           real adverse, and degraded frames, event streams deliver
-          <em class="hl-c">large gains in motion reasoning and open-loop planning</em> without ego status.
+          <em class="hl-c">large gains in motion reasoning and trajectory planning</em> without ego status.
         </p>
       </div>
 
@@ -73,7 +73,7 @@ import { ABLATION_ROWS } from '../data/leaderboard';
           </p>
         </article>
         <article class="hl-card tone-c">
-          <h4>Open-Loop Planning</h4>
+          <h4>Trajectory Planning</h4>
           <strong>10 / 10</strong>
           <p>
             First across all four datasets and imaging conditions without ego status, cutting
@@ -91,7 +91,7 @@ import { ABLATION_ROWS } from '../data/leaderboard';
         <p class="figure-cap">
           <strong>EventPilot overview.</strong> Six driving-loop question families evaluated across
           clean, real adverse, and synthetically degraded frames, paired with single-stage event
-          integration for dynamic reasoning and open-loop trajectory planning.
+          integration for dynamic reasoning and trajectory planning.
         </p>
       </div>
     </section>
@@ -184,7 +184,7 @@ import { ABLATION_ROWS } from '../data/leaderboard';
           <div class="method-step-num">03 · SINGLE-STAGE &amp; PLANNING</div>
           <h3>Joint VLM + Waypoint Head</h3>
           <p>
-            Trained end-to-end in a single stage with 30% frame degradation. For open-loop driving,
+            Trained end-to-end in a single stage with 30% frame degradation. For trajectory planning,
             a lightweight MLP waypoint head regresses all six 3-second waypoints in one 161 ms pass.
           </p>
         </article>
@@ -211,11 +211,11 @@ import { ABLATION_ROWS } from '../data/leaderboard';
       </div>
     </section>
 
-    <!-- 8. Open-Loop Planning (Light) -->
+    <!-- 8. Trajectory Planning (Light) -->
     <section id="planning" class="block content-width">
       <div class="head-row reveal">
         <div>
-          <span class="kicker">Open-Loop Planning</span>
+          <span class="kicker">Trajectory Planning</span>
           <h2>Trajectory planning without <em>ego status</em></h2>
         </div>
         <div>

@@ -1559,6 +1559,27 @@ p {
   font-size: 12.8px;
 }
 
+.plan-matrix th.plan-ds-head {
+  text-align: center;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  background: var(--paper-2);
+}
+
+.plan-matrix th.plan-group-start,
+.plan-matrix td.plan-group-start {
+  border-left: 1px solid var(--line);
+}
+
+.plan-matrix tr.plan-delta-row td {
+  background: rgba(16, 185, 129, 0.05);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
 .family-card-head {
   display: flex;
   justify-content: space-between;

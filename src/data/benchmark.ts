@@ -56,7 +56,7 @@ export const DATASETS: DatasetInfo[] = [
     trainQA: 505776,
     testQA: 52558,
     totalQA: 558334,
-    highlights: 'Lane geometry, cut-in traffic events, and 3 s open-loop planning',
+    highlights: 'Lane geometry, cut-in traffic events, and 3 s trajectory planning',
   },
   {
     name: 'PEOD',
@@ -89,7 +89,7 @@ export const DATASETS: DatasetInfo[] = [
     trainQA: 148597,
     testQA: 14304,
     totalQA: 162901,
-    highlights: 'Standardized open-loop planning benchmark with ego motion and heading',
+    highlights: 'Standardized trajectory planning benchmark with ego motion and heading',
   },
   {
     name: 'DSEC (+ 3DOD)',
@@ -326,7 +326,7 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     shortName: 'Planning',
     trainQA: 109040,
     testQA: 15125,
-    summary: 'Evaluates 3-second open-loop trajectory prediction and future speed/turning trends conditioned solely on visual/event streams and a navigation command.',
+    summary: 'Evaluates 3-second trajectory prediction and future speed/turning trends conditioned solely on visual/event streams and a navigation command.',
     accent: '#10b981',
     types: [
       {
