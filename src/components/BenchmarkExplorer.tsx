@@ -78,7 +78,7 @@ export default function BenchmarkExplorer() {
         </div>
       </div>
 
-      {/* 3. Interactive 6 Question Families: Static paper example plates (zero overlap with video demos) */}
+      {/* 3. Interactive 6 Question Families: Compact individual visual cards per question type */}
       <div style={{ marginBottom: '48px' }}>
         <h3 style={{ fontSize: '21px', marginBottom: '14px' }}>
           Six Driving-Loop Question Families (21 Task Types)
@@ -111,35 +111,29 @@ export default function BenchmarkExplorer() {
             </div>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '7px',
-              marginBottom: '18px',
-            }}
-          >
+          <div className="qtype-visual-grid">
             {family.types.map((qt) => (
-              <span className="qtype-badge" key={qt.name} style={{ padding: '4px 11px', fontSize: '12px' }}>
-                {qt.name} · {qt.answerType}
-              </span>
-            ))}
-          </div>
+              <div className="qtype-visual-card" key={qt.name}>
+                <div className="qtype-top">
+                  <strong>{qt.name}</strong>
+                  <span className="qtype-badge">{qt.answerType}</span>
+                </div>
 
-          <div
-            style={{
-              borderRadius: '14px',
-              border: '1px solid var(--line)',
-              background: '#ffffff',
-              padding: '12px',
-            }}
-          >
-            <img
-              src={family.examplePlate}
-              alt={`Family ${family.index}: ${family.name} benchmark question examples`}
-              loading="lazy"
-              style={{ width: '100%', borderRadius: '8px' }}
-            />
+                <div className="qtype-img-wrap">
+                  <img
+                    src={qt.staticImage}
+                    alt={`${qt.name} RGB and event example`}
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="qtype-example">“{qt.example}”</div>
+
+                <div className="qtype-answer-bar">
+                  <span className="qtype-ans-gt">GT: {qt.staticGt}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

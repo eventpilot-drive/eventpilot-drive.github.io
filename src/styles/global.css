@@ -1491,6 +1491,21 @@ p {
   border: 1px solid rgba(148, 184, 212, 0.22);
 }
 
+.qtype-img-wrap {
+  background: #ffffff;
+  border-radius: 11px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.qtype-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
 .qtype-cond-badge {
   font-family: var(--mono);
   font-size: 10.5px;
