@@ -32,6 +32,7 @@ export interface QuestionFamily {
   testQA: number;
   summary: string;
   accent: string;
+  examplePlate: string;
   types: QuestionTypeItem[];
 }
 
@@ -151,6 +152,7 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     testQA: 62576,
     summary: 'Tracks image-plane lateral shift and bounding-box expansion over the observation window to judge approaching or crossing motion.',
     accent: '#0ea5e9',
+    examplePlate: '/media/figures/examples_famA.jpg',
     types: [
       {
         name: 'Horizontal motion',
@@ -177,6 +179,7 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     testQA: 122808,
     summary: 'Queries metric distance, pairwise separation, heading orientation, ground speed, and short-horizon range change directly from 3D boxes and tracks.',
     accent: '#2563eb',
+    examplePlate: '/media/figures/examples_famB.jpg',
     types: [
       {
         name: 'Ground speed',
@@ -247,6 +250,7 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     testQA: 41066,
     summary: 'Measures ego acceleration, turning angle, relative closing speed, and physical time-to-collision without supplying external vehicle telemetry.',
     accent: '#0891b2',
+    examplePlate: '/media/figures/examples_famC.jpg',
     types: [
       {
         name: 'Ego motion',
@@ -280,6 +284,7 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     testQA: 17293,
     summary: 'Captures safety-critical driving interactions including lane cut-ins, path intrusion, 3-second occupancy conflicts, and sudden emergence from occlusion.',
     accent: '#f97316',
+    examplePlate: '/media/figures/examples_famD.jpg',
     types: [
       {
         name: 'Path entry',
@@ -329,6 +334,7 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     testQA: 15125,
     summary: 'Evaluates 3-second open-loop trajectory prediction and future speed/turning trends conditioned solely on visual/event streams and a navigation command.',
     accent: '#10b981',
+    examplePlate: '/media/figures/examples_famE.jpg',
     types: [
       {
         name: 'Waypoints',
@@ -355,6 +361,7 @@ export const QUESTION_FAMILIES: QuestionFamily[] = [
     testQA: 29637,
     summary: 'Probes whether models can spot and classify vehicles or pedestrians hidden in darkness, glare, or motion blur where RGB frames lose signal.',
     accent: '#e11d48',
+    examplePlate: '/media/figures/examples_famF.jpg',
     types: [
       {
         name: 'Presence & class (Overexposure)',

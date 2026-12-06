@@ -1,10 +1,6 @@
 import { useState } from 'react';
 import { BENCHMARK_COMPARISON, DATASETS, QUESTION_FAMILIES } from '../data/benchmark';
-import rawDemos from '../data/realDemos.json';
-import type { RealDemosBundle } from '../data/demoTypes';
-import DemoVideoPair from './DemoVideoPair';
 
-const BUNDLE = rawDemos as unknown as RealDemosBundle;
 const MAX_QA = Math.max(...DATASETS.map((d) => d.totalQA));
 
 export default function BenchmarkExplorer() {
@@ -82,7 +78,7 @@ export default function BenchmarkExplorer() {
         </div>
       </div>
 
-      {/* 3. Interactive 6 Question Families: EVERY task type has its own visual example */}
+      {/* 3. Interactive 6 Question Families: Static paper example plates (zero overlap with video demos) */}
       <div style={{ marginBottom: '48px' }}>
         <h3 style={{ fontSize: '21px', marginBottom: '14px' }}>
           Six Driving-Loop Question Families (21 Task Types)
@@ -115,64 +111,35 @@ export default function BenchmarkExplorer() {
             </div>
           </div>
 
-          <div className="qtype-visual-grid">
-            {family.types.map((qt) => {
-              const demo = qt.demoId ? BUNDLE.cases[qt.demoId] : undefined;
-              return (
-                <div className="qtype-visual-card" key={qt.name}>
-                  <div className="qtype-top">
-                    <strong>{qt.name}</strong>
-                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                      {(demo?.conditionLabel || qt.staticCondition) && (
-                        <span className="qtype-cond-badge">
-                          {demo?.conditionLabel || qt.staticCondition}
-                        </span>
-                      )}
-                      <span className="qtype-badge">{qt.answerType}</span>
-                    </div>
-                  </div>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '7px',
+              marginBottom: '18px',
+            }}
+          >
+            {family.types.map((qt) => (
+              <span className="qtype-badge" key={qt.name} style={{ padding: '4px 11px', fontSize: '12px' }}>
+                {qt.name} · {qt.answerType}
+              </span>
+            ))}
+          </div>
 
-                  {demo ? (
-                    <div className="qtype-media-wrap">
-                      <DemoVideoPair demo={demo} playbackRate={1.0} showBaselines={true} compact />
-                    </div>
-                  ) : qt.staticImage ? (
-                    <div className="qtype-media-wrap">
-                      <img
-                        src={qt.staticImage}
-                        alt={`${qt.name} RGB and event visualization`}
-                        loading="lazy"
-                        style={{ width: '100%', borderRadius: '10px' }}
-                      />
-                    </div>
-                  ) : null}
-
-                  <p className="qtype-example" style={{ margin: '10px 0 8px' }}>
-                    “{demo ? demo.question : qt.example}”
-                  </p>
-
-                  <div className="qtype-answer-bar">
-                    {demo ? (
-                      demo.metric === 'trajectory' && demo.planning_l2 ? (
-                        <>
-                          <span className="qtype-ans-gt">3 s GT Trajectory</span>
-                          <span className="qtype-ans-ours">
-                            EventPilot L2: {demo.planning_l2.ours?.toFixed(2)} m
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <span className="qtype-ans-gt">GT: {demo.gt_text}</span>
-                          <span className="qtype-ans-ours">EventPilot: {demo.ours_text} ✓</span>
-                        </>
-                      )
-                    ) : qt.staticGt ? (
-                      <span className="qtype-ans-gt">GT: {qt.staticGt}</span>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
+          <div
+            style={{
+              borderRadius: '14px',
+              border: '1px solid var(--line)',
+              background: '#ffffff',
+              padding: '12px',
+            }}
+          >
+            <img
+              src={family.examplePlate}
+              alt={`Family ${family.index}: ${family.name} benchmark question examples`}
+              loading="lazy"
+              style={{ width: '100%', borderRadius: '8px' }}
+            />
           </div>
         </div>
       </div>
