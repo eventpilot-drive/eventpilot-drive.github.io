@@ -9,10 +9,10 @@ const STAGE_CASES = BUNDLE.stageIds.map((id) => BUNDLE.cases[id]);
 const TAB_SHORT: Record<string, string> = {
   C_C3_evttc_93eec934_degraded: 'Overexposure TTC',
   B_B8_m3ed_f528751b_real_adverse: 'Night Target Speed',
-  A_A2_peod_4e838d74_real_adverse: 'Night Scale Motion',
+  A_A2_peod_4e838d74_real_adverse: 'Glare Scale Motion',
   B_B4_dsec3dod_7194401d_degraded: 'Motion Blur 3D Dist.',
   E_E1_m3ed_e2443db6_real_adverse_left: 'Night Left-Turn Plan',
-  F_F7_peod_966c4259_real_adverse: 'Night Hard-to-See',
+  F_F7_peod_966c4259_real_adverse: 'Overexposure Hard-to-See',
 };
 
 export default function AdverseStage() {
