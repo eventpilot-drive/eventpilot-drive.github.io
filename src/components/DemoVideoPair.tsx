@@ -190,7 +190,8 @@ function SvgOverlay({
 
   return (
     <svg className="demo-svg-overlay" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
-      {demo.marks.map((m, idx) => {
+      {/* Only draw calibrated target boxes on the final query frame (t = 0.0 s) so moving targets never misalign */}
+      {solid && demo.marks.map((m, idx) => {
         const coords = m[which];
         if (!coords) return null;
         const col = MARK_COLORS[m.name] || MARK_COLORS.A;
@@ -206,8 +207,7 @@ function SvgOverlay({
                 height={Math.max(2, y1 - y0)}
                 fill="none"
                 stroke={col}
-                strokeWidth={solid ? 2.6 : 1.9}
-                strokeDasharray={solid ? undefined : '6 4'}
+                strokeWidth={2.6}
               />
               <rect x={x0} y={ty} width={19} height={19} rx={4} fill={col} />
               <text

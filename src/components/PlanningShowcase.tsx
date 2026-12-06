@@ -7,7 +7,7 @@ import DemoVideoPair from './DemoVideoPair';
 const BUNDLE = rawDemos as unknown as RealDemosBundle;
 const PLAN_DEMOS = BUNDLE.planningIds.map((id) => BUNDLE.cases[id]);
 
-function formatPlanLabel(name: string, dataset: string, cond: string): string {
+function formatPlanLabel(name: string, cond: string, idx: number): string {
   const maneuver = name.split('_').pop() || '';
   const mMap: Record<string, string> = {
     left: 'Turn Left',
@@ -17,7 +17,7 @@ function formatPlanLabel(name: string, dataset: string, cond: string): string {
     stop: 'Stop',
   };
   const mLabel = mMap[maneuver] || maneuver;
-  return `${dataset} · ${cond} · ${mLabel}`;
+  return `${idx + 1}. ${cond} · ${mLabel}`;
 }
 
 type DsFilter = 'All' | PlanningDatasetRow['dataset'];
@@ -171,7 +171,7 @@ export default function PlanningShowcase() {
                   className={`chip-btn${idx === planIdx ? ' on' : ''}`}
                   onClick={() => setPlanIdx(idx)}
                 >
-                  {formatPlanLabel(p.name, p.dataset, p.conditionLabel)}
+                  {formatPlanLabel(p.name, p.conditionLabel, idx)}
                 </button>
               ))}
             </div>

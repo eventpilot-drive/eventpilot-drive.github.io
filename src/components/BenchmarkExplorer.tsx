@@ -1,11 +1,17 @@
 import { useState } from 'react';
 import { BENCHMARK_COMPARISON, DATASETS, QUESTION_FAMILIES } from '../data/benchmark';
+import rawDemos from '../data/realDemos.json';
+import type { RealDemosBundle } from '../data/demoTypes';
+import DemoVideoPair from './DemoVideoPair';
 
+const BUNDLE = rawDemos as unknown as RealDemosBundle;
 const MAX_QA = Math.max(...DATASETS.map((d) => d.totalQA));
 
 export default function BenchmarkExplorer() {
   const [selectedFamily, setSelectedFamily] = useState(QUESTION_FAMILIES[0].id);
   const family = QUESTION_FAMILIES.find((f) => f.id === selectedFamily) ?? QUESTION_FAMILIES[0];
+  const famDemoId = BUNDLE.familyDemoIds?.[family.id];
+  const famDemo = famDemoId ? BUNDLE.cases[famDemoId] : undefined;
 
   return (
     <div>
@@ -110,6 +116,31 @@ export default function BenchmarkExplorer() {
               Train {family.trainQA.toLocaleString()} · Test {family.testQA.toLocaleString()}
             </div>
           </div>
+
+          {famDemo && (
+            <div className="family-visual-box">
+              <div className="family-visual-head">
+                <span className="family-visual-tag">
+                  Representative Example · {famDemo.conditionLabel}
+                </span>
+                <span className="family-visual-ans">
+                  {famDemo.metric === 'trajectory' && famDemo.planning_l2 ? (
+                    <>
+                      EventPilot L2 <strong>{famDemo.planning_l2.ours?.toFixed(2)} m</strong> vs. RGB{' '}
+                      {famDemo.planning_l2.ours_rgb?.toFixed(2)} m
+                    </>
+                  ) : (
+                    <>
+                      GT: <strong>{famDemo.gt_text}</strong> · EventPilot:{' '}
+                      <strong>{famDemo.ours_text} ✓</strong>
+                    </>
+                  )}
+                </span>
+              </div>
+              <DemoVideoPair demo={famDemo} playbackRate={1.0} showBaselines={true} compact />
+              <p className="family-visual-q">“{famDemo.question}”</p>
+            </div>
+          )}
 
           <div className="qtype-grid">
             {family.types.map((qt) => (

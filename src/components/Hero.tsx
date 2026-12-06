@@ -122,6 +122,18 @@ export default function Hero() {
           </a>
           <a
             className="hbtn hbtn-glass"
+            href="/EventPilot.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5M9 13h6M9 17h6" />
+            </svg>
+            Paper
+          </a>
+          <a
+            className="hbtn hbtn-glass"
             href="https://github.com/DylanOrange/EventPilot"
             target="_blank"
             rel="noreferrer"
@@ -160,13 +172,6 @@ export default function Hero() {
               <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
             </svg>
             Leaderboard
-          </a>
-          <a className="hbtn hbtn-glass hbtn-muted" href="#citation" title="arXiv link coming soon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-              <path d="M14 3v5h5M9 13h6M9 17h6" />
-            </svg>
-            Paper (arXiv Soon)
           </a>
         </div>
       </div>

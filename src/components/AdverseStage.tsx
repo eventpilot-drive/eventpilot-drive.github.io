@@ -7,12 +7,12 @@ const BUNDLE = rawDemos as unknown as RealDemosBundle;
 const STAGE_CASES = BUNDLE.stageIds.map((id) => BUNDLE.cases[id]);
 
 const TAB_SHORT: Record<string, string> = {
-  C_C3_evttc_93eec934_degraded: 'Overexposure TTC',
-  B_B8_m3ed_f528751b_real_adverse: 'Night Target Speed',
-  A_A2_peod_4e838d74_real_adverse: 'Glare Scale Motion',
-  B_B4_dsec3dod_7194401d_degraded: 'Motion Blur 3D Dist.',
-  E_E1_m3ed_e2443db6_real_adverse_left: 'Night Left-Turn Plan',
-  F_F7_peod_966c4259_real_adverse: 'Overexposure Hard-to-See',
+  F_F7_peod_966c4259_real_adverse: 'Tunnel Overexposure · Hidden Car',
+  A_A1_peod_375cb95b_real_adverse: 'Pitch-Black Night · 2D Motion',
+  F_F7_peod_1eb2c3db_real_adverse: 'Pitch-Black Night · Hidden Target',
+  C_C2_m3ed_26e6aa5c_real_adverse: 'Dark Night · Closing Speed',
+  B_B8_m3ed_f528751b_real_adverse: 'Dark Night · 3D Ground Speed',
+  E_E1_m3ed_e2443db6_real_adverse_left: 'Night Crosswalk · Left Turn',
 };
 
 export default function AdverseStage() {
@@ -79,9 +79,7 @@ export default function AdverseStage() {
               </button>
             </div>
 
-            <span className="stage-badge">
-              {active.dataset} · {active.conditionLabel}
-            </span>
+            <span className="stage-badge">{active.conditionLabel}</span>
           </div>
 
           <div style={{ padding: '14px' }}>
@@ -171,8 +169,8 @@ export default function AdverseStage() {
           </div>
 
           <p className="stage-takeaway">
-            {active.title} — Synchronized RGB and event streams play the observation window and
-            hold at t = 0.0 s with calibrated sensor overlays.
+            Synchronized RGB and event streams play the observation window cleanly and display
+            calibrated target boxes and trajectories on the final query frame (t = 0.0 s).
           </p>
         </div>
       </div>
@@ -190,9 +188,7 @@ export default function AdverseStage() {
             <img src={c.eventPoster} alt="" className="stage-tab-thumb" loading="lazy" />
             <div>
               <b>{TAB_SHORT[c.name] || c.familyName}</b>
-              <small>
-                {c.dataset} · {c.conditionLabel}
-              </small>
+              <small>{c.conditionLabel}</small>
             </div>
           </button>
         ))}

@@ -54,6 +54,7 @@ export interface RealDemosBundle {
   stageIds: string[];
   explorerIds: string[];
   planningIds: string[];
+  familyDemoIds?: Record<string, string>;
   heroTiles: HeroRealTile[];
   cases: Record<string, RealDemoCase>;
 }

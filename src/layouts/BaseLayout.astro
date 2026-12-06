@@ -96,6 +96,7 @@ const jsonLd = {
     <meta name="citation_title" content={title} />
     {authors.map((a) => <meta name="citation_author" content={a} />)}
     <meta name="citation_publication_date" content="2026" />
+    <meta name="citation_pdf_url" content="https://eventpilot-drive.github.io/EventPilot.pdf" />
     <meta name="citation_abstract_html_url" content={siteUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

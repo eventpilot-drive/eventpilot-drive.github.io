@@ -198,9 +198,7 @@ export default function CaseGallery() {
             return (
               <article className={`exp-card${collapsed ? ' is-collapsed' : ''}`} key={item.name}>
                 <div className="exp-meta">
-                  <span className="exp-family">
-                    {item.familyName} · {item.dataset}
-                  </span>
+                  <span className="exp-family">{item.familyName}</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span className="exp-cond">{item.conditionLabel}</span>
                     <button
