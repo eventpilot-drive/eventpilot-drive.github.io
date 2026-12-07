@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import rawDemos from '../data/realDemos.json';
-import { BL_LABELS, BL_ORDER, type RealDemosBundle } from '../data/demoTypes';
+import type { RealDemosBundle } from '../data/demoTypes';
 import DemoVideoPair from './DemoVideoPair';
 
 const BUNDLE = rawDemos as unknown as RealDemosBundle;
@@ -89,7 +89,7 @@ export default function AdverseStage() {
               layout={layout}
               wipePercent={wipe}
               onWipeChange={setWipe}
-              showBaselines={true}
+              showBaselines={false}
               replayTick={replayTick}
             />
           </div>
@@ -109,14 +109,6 @@ export default function AdverseStage() {
                   <i className="traj-swatch" style={{ background: '#38bdf8' }} />
                   EventPilot ({active.planning_l2?.ours?.toFixed(2)} m)
                 </span>
-                <span>
-                  <i className="traj-swatch dashed" style={{ borderColor: '#f87171' }} />
-                  Ours RGB ({active.planning_l2?.ours_rgb?.toFixed(2)} m)
-                </span>
-                <span>
-                  <i className="traj-swatch dashed" style={{ borderColor: '#fb923c' }} />
-                  PWM ({active.planning_l2?.pwm?.toFixed(2)} m)
-                </span>
               </div>
             ) : (
               <div className="stage-gt">Ground Truth: {active.gt_text}</div>
@@ -125,46 +117,15 @@ export default function AdverseStage() {
 
           <div className="pred-list">
             {isTraj && active.planning_l2 ? (
-              [
-                { key: 'ours', label: 'EventPilot (Ours)', isOurs: true },
-                { key: 'ours_rgb', label: 'EventPilot (RGB only)', isOurs: false },
-                { key: 'pwm', label: 'PWM', isOurs: false },
-                { key: 'fsdrive', label: 'FSDrive', isOurs: false },
-                { key: 'impromptu', label: 'Impromptu-VLA', isOurs: false },
-              ]
-                .filter((row) => active.planning_l2?.[row.key] != null)
-                .map((row) => {
-                  const val = active.planning_l2![row.key];
-                  return (
-                    <div className={`pred-item${row.isOurs ? ' is-ours' : ''}`} key={row.key}>
-                      <span className="pred-model">{row.label}</span>
-                      <span className={`pred-ans ${row.isOurs ? 'ok' : 'bad'}`}>
-                        L2 {val.toFixed(2)} m
-                      </span>
-                    </div>
-                  );
-                })
+              <div className="pred-item is-ours">
+                <span className="pred-model">EventPilot (Ours)</span>
+                <span className="pred-ans ok">L2 {active.planning_l2.ours.toFixed(2)} m</span>
+              </div>
             ) : (
-              <>
-                <div className="pred-item is-ours">
-                  <span className="pred-model">EventPilot (Ours)</span>
-                  <span className="pred-ans ok">✓ {active.ours_text}</span>
-                </div>
-                {BL_ORDER.filter((k) => active.baselines[k]?.text != null)
-                  .slice(0, 5)
-                  .map((k) => {
-                    const b = active.baselines[k];
-                    const ok = b.correct === true;
-                    return (
-                      <div className="pred-item" key={k}>
-                        <span className="pred-model">{BL_LABELS[k] || k}</span>
-                        <span className={`pred-ans ${ok ? 'ok' : 'bad'}`}>
-                          {ok ? '✓' : '✕'} {b.text}
-                        </span>
-                      </div>
-                    );
-                  })}
-              </>
+              <div className="pred-item is-ours">
+                <span className="pred-model">EventPilot (Ours)</span>
+                <span className="pred-ans ok">✓ {active.ours_text}</span>
+              </div>
             )}
           </div>
 
