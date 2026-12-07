@@ -392,7 +392,10 @@ export default function DemoVideoPair({
   if (layout === 'wipe') {
     return (
       <div ref={wrapRef} className="demo-wipe-box" style={{ aspectRatio: aspect }}>
-        <div className="demo-wipe-layer">
+        <div
+          className="demo-wipe-layer"
+          style={{ clipPath: `inset(0 0 0 ${wipePercent}%)`, zIndex: 1 }}
+        >
           <video
             ref={vEvRef}
             src={demo.eventVideo}
@@ -411,7 +414,7 @@ export default function DemoVideoPair({
         </div>
         <div
           className="demo-wipe-layer"
-          style={{ clipPath: `inset(0 ${100 - wipePercent}% 0 0)` }}
+          style={{ clipPath: `inset(0 ${100 - wipePercent}% 0 0)`, zIndex: 2 }}
         >
           <video
             ref={vRgbRef}
