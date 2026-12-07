@@ -3,12 +3,13 @@ import rawDemos from '../data/realDemos.json';
 import type { RealDemosBundle } from '../data/demoTypes';
 
 const BUNDLE = rawDemos as unknown as RealDemosBundle;
-const TILES = BUNDLE.heroTiles; // All 80 clips
+const TILES = BUNDLE.heroTiles; // All curated clips
+const ROW_SIZE = Math.ceil(TILES.length / 3);
 
 const ROWS = [
-  TILES.slice(0, 27),
-  TILES.slice(27, 54),
-  TILES.slice(54, 80),
+  TILES.slice(0, ROW_SIZE),
+  TILES.slice(ROW_SIZE, ROW_SIZE * 2),
+  TILES.slice(ROW_SIZE * 2),
 ];
 
 export default function Hero() {
