@@ -137,17 +137,7 @@ export default function Leaderboard() {
                 className={r.isMainOurs ? 'is-main-ours' : r.isOurs ? 'is-ours' : undefined}
               >
                 <td style={{ fontFamily: 'var(--mono)', color: 'var(--ink-3)' }}>{idx + 1}</td>
-                <td>
-                  {r.name}
-                  {r.note && (
-                    <span
-                      title={r.note}
-                      style={{ marginLeft: '5px', color: 'var(--ink-3)', fontSize: '11px' }}
-                    >
-                      †
-                    </span>
-                  )}
-                </td>
+                <td>{r.name}</td>
                 <td>
                   <span className={`input-pill${r.input.includes('Events') ? ' ev' : ''}`}>
                     {r.input}
@@ -183,9 +173,6 @@ export default function Leaderboard() {
           </tbody>
         </table>
       </div>
-      <p style={{ fontSize: '12.5px', color: 'var(--ink-3)', marginTop: '10px', marginBottom: 0 }}>
-        <sup>†</sup> Does not follow the structured JSON output format required by Family 5 (Ego Planning) future-motion queries.
-      </p>
     </div>
   );
 }
