@@ -183,6 +183,9 @@ export default function Leaderboard() {
           </tbody>
         </table>
       </div>
+      <p style={{ fontSize: '12.5px', color: 'var(--ink-3)', marginTop: '10px', marginBottom: 0 }}>
+        <sup>†</sup> Does not follow the structured JSON output format required by Family 5 (Ego Planning) future-motion queries.
+      </p>
     </div>
   );
 }
