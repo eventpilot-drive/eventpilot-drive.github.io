@@ -9,7 +9,9 @@ const STAGE_CASES = BUNDLE.stageIds.map((id) => BUNDLE.cases[id]);
 const TAB_SHORT: Record<string, string> = {
   F_F7_peod_966c4259_real_adverse: 'Tunnel Overexposure · Hidden Car',
   A_A1_peod_375cb95b_real_adverse: 'Pitch-Black Night · 2D Motion',
-  C_C2_m3ed_26e6aa5c_real_adverse: 'Dark Night · Closing Speed',
+  B_B12_m3ed_fb2dd712_real_adverse: 'Dark Night · Future Distance',
+  C_C3_evttc_93eec934_degraded: 'Overexposure · Time to Collision',
+  D_D6_peod_2efb4725_real_adverse: 'Dark Night · Sudden Emergence',
   E_E1_m3ed_e2443db6_real_adverse_left: 'Night Crosswalk · Left Turn',
 };
 
@@ -173,7 +175,7 @@ export default function AdverseStage() {
         </div>
       </div>
 
-      <div className="stage-tabs" role="tablist" aria-label="Flagship driving demos">
+      <div className="stage-tabs stage-tabs-6" role="tablist" aria-label="Flagship driving demos">
         {STAGE_CASES.map((c, idx) => (
           <button
             type="button"
