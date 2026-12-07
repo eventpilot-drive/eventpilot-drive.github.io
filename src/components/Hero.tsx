@@ -3,14 +3,13 @@ import rawDemos from '../data/realDemos.json';
 import type { RealDemosBundle } from '../data/demoTypes';
 
 const BUNDLE = rawDemos as unknown as RealDemosBundle;
-const TILES = BUNDLE.heroTiles; // All curated clips
-const ROW_SIZE = Math.ceil(TILES.length / 3);
+const TILES = BUNDLE.heroTiles; // All curated pure-event clips
+const ROW_COUNT = 4;
+const ROW_SIZE = Math.ceil(TILES.length / ROW_COUNT);
 
-const ROWS = [
-  TILES.slice(0, ROW_SIZE),
-  TILES.slice(ROW_SIZE, ROW_SIZE * 2),
-  TILES.slice(ROW_SIZE * 2),
-];
+const ROWS = Array.from({ length: ROW_COUNT }, (_, i) =>
+  TILES.slice(i * ROW_SIZE, (i + 1) * ROW_SIZE)
+);
 
 export default function Hero() {
   const [paused, setPaused] = useState(false);

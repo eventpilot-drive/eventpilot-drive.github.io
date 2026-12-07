@@ -354,25 +354,27 @@ p {
 
 .hm {
   position: absolute;
-  inset: -6% -4%;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  opacity: 0.86;
+  gap: 10px;
+  opacity: 0.9;
   filter: saturate(1.25) brightness(1.15);
   pointer-events: none;
+  overflow: hidden;
 }
 
 .hm-row {
+  flex: 1;
+  min-height: 0;
   display: flex;
-  gap: 14px;
+  gap: 10px;
   width: max-content;
   animation: hm-scroll 48s linear infinite;
 }
 
 .hm-row-long {
-  animation-duration: 140s;
+  animation-duration: 130s;
 }
 
 .hm-row:nth-child(2) {
@@ -382,7 +384,7 @@ p {
 
 .hm-row-long:nth-child(2) {
   animation-direction: reverse;
-  animation-duration: 158s;
+  animation-duration: 148s;
 }
 
 .hm-row:nth-child(3) {
@@ -390,7 +392,17 @@ p {
 }
 
 .hm-row-long:nth-child(3) {
-  animation-duration: 148s;
+  animation-duration: 138s;
+}
+
+.hm-row:nth-child(4) {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+
+.hm-row-long:nth-child(4) {
+  animation-direction: reverse;
+  animation-duration: 152s;
 }
 
 .hero.is-paused .hm-row {
@@ -408,9 +420,10 @@ p {
 
 .hm-tile {
   position: relative;
-  width: 310px;
+  height: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 14px;
+  width: auto;
+  border-radius: 10px;
   overflow: hidden;
   border: 1px solid rgba(148, 184, 212, 0.14);
   background: #0d1620;
