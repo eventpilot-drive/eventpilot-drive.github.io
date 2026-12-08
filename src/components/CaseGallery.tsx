@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import rawDemos from '../data/realDemos.json';
 import { BL_LABELS, BL_ORDER, type RealDemosBundle } from '../data/demoTypes';
 import { QUESTION_FAMILIES } from '../data/benchmark';
@@ -28,6 +28,19 @@ export default function CaseGallery() {
   const [limit, setLimit] = useState(INITIAL_LIMIT);
   const [defaultCompact, setDefaultCompact] = useState(false);
   const [cardOverrides, setCardOverrides] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const onSelectFamily = (e: Event) => {
+      const fid = (e as CustomEvent<string>).detail;
+      if (typeof fid === 'string') {
+        setFamilyFilter(fid);
+        setCondFilter('all');
+        setLimit(INITIAL_LIMIT);
+      }
+    };
+    window.addEventListener('eventpilot:select-family', onSelectFamily);
+    return () => window.removeEventListener('eventpilot:select-family', onSelectFamily);
+  }, []);
 
   const famCounts = useMemo(() => {
     const m: Record<string, number> = {};
